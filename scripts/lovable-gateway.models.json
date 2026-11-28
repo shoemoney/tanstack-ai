@@ -3741,7 +3741,7 @@
     },
     "data_retention": "zero",
     "data_retention_by_surface": {
-      "videos": "zero"
+      "videos": "provider_retained"
     }
   },
   {
@@ -3785,7 +3785,7 @@
     },
     "data_retention": "zero",
     "data_retention_by_surface": {
-      "videos": "zero"
+      "videos": "provider_retained"
     }
   },
   {
@@ -3826,7 +3826,7 @@
     },
     "data_retention": "zero",
     "data_retention_by_surface": {
-      "videos": "zero"
+      "videos": "provider_retained"
     }
   },
   {

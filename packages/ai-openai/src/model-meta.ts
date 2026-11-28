@@ -2516,7 +2516,16 @@ const GPT_6_LUNA = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'computer_use',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2574,7 +2583,16 @@ const GPT_6_SOL = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'computer_use',
+      'mcp',
+    ],
   },
   pricing: {
     input: {

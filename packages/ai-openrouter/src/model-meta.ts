@@ -13,7 +13,6 @@ const _ANTHROPIC_CLAUDE_FABLE_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -26,7 +25,7 @@ const _ANTHROPIC_CLAUDE_FABLE_LATEST = {
     text: {
       input: {
         normal: 8,
-        cached: 10.2,
+        cached: 0.2,
       },
       output: {
         normal: 40,
@@ -43,7 +42,6 @@ const _ANTHROPIC_CLAUDE_HAIKU_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -56,7 +54,7 @@ const _ANTHROPIC_CLAUDE_HAIKU_LATEST = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.135,
+        cached: 0.01,
       },
       output: {
         normal: 0.5,
@@ -73,7 +71,6 @@ const _ANTHROPIC_CLAUDE_OPUS_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -86,7 +83,7 @@ const _ANTHROPIC_CLAUDE_OPUS_LATEST = {
     text: {
       input: {
         normal: 4,
-        cached: 5.2,
+        cached: 0.2,
       },
       output: {
         normal: 20,
@@ -103,7 +100,6 @@ const _ANTHROPIC_CLAUDE_SONNET_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -116,7 +112,7 @@ const _ANTHROPIC_CLAUDE_SONNET_LATEST = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -135,7 +131,6 @@ const _DEEPSEEK_DEEPSEEK_FLASH_LATEST = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'parallelToolCalls',
       'presencePenalty',
@@ -262,7 +257,7 @@ const _GOOGLE_GEMINI_FLASH_LATEST = {
     text: {
       input: {
         normal: 1.5,
-        cached: 0.1583333333,
+        cached: 0.075,
       },
       output: {
         normal: 7.5,
@@ -294,7 +289,7 @@ const _GOOGLE_GEMINI_PRO_LATEST = {
     text: {
       input: {
         normal: 2,
-        cached: 0.2875,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -348,7 +343,6 @@ const _OPENAI_GPT_ASTRA_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -361,7 +355,7 @@ const _OPENAI_GPT_ASTRA_LATEST = {
     text: {
       input: {
         normal: 8,
-        cached: 10.4,
+        cached: 0.4,
       },
       output: {
         normal: 40,
@@ -378,7 +372,6 @@ const _OPENAI_GPT_LUNA_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -391,7 +384,7 @@ const _OPENAI_GPT_LUNA_LATEST = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.135,
+        cached: 0.01,
       },
       output: {
         normal: 0.5,
@@ -407,7 +400,6 @@ const _OPENAI_GPT_MINI_LATEST = {
     input: ['document', 'image', 'text'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -438,7 +430,6 @@ const _OPENAI_GPT_SOL_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -451,7 +442,7 @@ const _OPENAI_GPT_SOL_LATEST = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -468,7 +459,6 @@ const _OPENAI_GPT_TERRA_LATEST = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -481,7 +471,7 @@ const _OPENAI_GPT_TERRA_LATEST = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -938,7 +928,6 @@ const ANTHROPIC_CLAUDE_FABLE_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -951,7 +940,7 @@ const ANTHROPIC_CLAUDE_FABLE_5 = {
     text: {
       input: {
         normal: 10,
-        cached: 13.5,
+        cached: 1,
       },
       output: {
         normal: 50,
@@ -980,7 +969,7 @@ const ANTHROPIC_CLAUDE_FABLE_5_BATCH = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -997,7 +986,6 @@ const ANTHROPIC_CLAUDE_FABLE_5_1 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1010,7 +998,7 @@ const ANTHROPIC_CLAUDE_FABLE_5_1 = {
     text: {
       input: {
         normal: 10,
-        cached: 12.75,
+        cached: 0.25,
       },
       output: {
         normal: 50,
@@ -1039,7 +1027,7 @@ const ANTHROPIC_CLAUDE_FABLE_5_1_BATCH = {
     text: {
       input: {
         normal: 5,
-        cached: 6.375,
+        cached: 0.125,
       },
       output: {
         normal: 25,
@@ -1056,7 +1044,6 @@ const ANTHROPIC_CLAUDE_FABLE_5_2 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1069,7 +1056,7 @@ const ANTHROPIC_CLAUDE_FABLE_5_2 = {
     text: {
       input: {
         normal: 8,
-        cached: 10.2,
+        cached: 0.2,
       },
       output: {
         normal: 40,
@@ -1098,7 +1085,7 @@ const ANTHROPIC_CLAUDE_FABLE_5_2_BATCH = {
     text: {
       input: {
         normal: 4,
-        cached: 5.1,
+        cached: 0.1,
       },
       output: {
         normal: 20,
@@ -1115,7 +1102,6 @@ const ANTHROPIC_CLAUDE_HAIKU_4_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1130,7 +1116,7 @@ const ANTHROPIC_CLAUDE_HAIKU_4_5 = {
     text: {
       input: {
         normal: 1,
-        cached: 1.35,
+        cached: 0.1,
       },
       output: {
         normal: 5,
@@ -1161,7 +1147,7 @@ const ANTHROPIC_CLAUDE_HAIKU_4_5_BATCH = {
     text: {
       input: {
         normal: 0.5,
-        cached: 0.675,
+        cached: 0.05,
       },
       output: {
         normal: 2.5,
@@ -1178,7 +1164,6 @@ const ANTHROPIC_CLAUDE_HAIKU_5_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1191,7 +1176,7 @@ const ANTHROPIC_CLAUDE_HAIKU_5_5 = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.135,
+        cached: 0.01,
       },
       output: {
         normal: 0.5,
@@ -1220,7 +1205,7 @@ const ANTHROPIC_CLAUDE_HAIKU_5_5_BATCH = {
     text: {
       input: {
         normal: 0.05,
-        cached: 0.0675,
+        cached: 0.005,
       },
       output: {
         normal: 0.25,
@@ -1250,7 +1235,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_1 = {
     text: {
       input: {
         normal: 15,
-        cached: 20.25,
+        cached: 1.5,
       },
       output: {
         normal: 75,
@@ -1280,7 +1265,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_1_BATCH = {
     text: {
       input: {
         normal: 7.5,
-        cached: 10.125,
+        cached: 0.75,
       },
       output: {
         normal: 37.5,
@@ -1297,7 +1282,6 @@ const ANTHROPIC_CLAUDE_OPUS_4_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1311,7 +1295,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_5 = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -1341,7 +1325,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_5_BATCH = {
     text: {
       input: {
         normal: 2.5,
-        cached: 3.375,
+        cached: 0.25,
       },
       output: {
         normal: 12.5,
@@ -1358,7 +1342,6 @@ const ANTHROPIC_CLAUDE_OPUS_4_6 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1373,7 +1356,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_6 = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -1404,7 +1387,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_6_BATCH = {
     text: {
       input: {
         normal: 2.5,
-        cached: 3.375,
+        cached: 0.25,
       },
       output: {
         normal: 12.5,
@@ -1421,7 +1404,6 @@ const ANTHROPIC_CLAUDE_OPUS_4_7 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1434,7 +1416,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_7 = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -1463,7 +1445,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_7_BATCH = {
     text: {
       input: {
         normal: 2.5,
-        cached: 3.375,
+        cached: 0.25,
       },
       output: {
         normal: 12.5,
@@ -1480,7 +1462,6 @@ const ANTHROPIC_CLAUDE_OPUS_4_8 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1493,7 +1474,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_8 = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -1522,7 +1503,7 @@ const ANTHROPIC_CLAUDE_OPUS_4_8_BATCH = {
     text: {
       input: {
         normal: 2.5,
-        cached: 3.375,
+        cached: 0.25,
       },
       output: {
         normal: 12.5,
@@ -1539,7 +1520,6 @@ const ANTHROPIC_CLAUDE_OPUS_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1552,7 +1532,7 @@ const ANTHROPIC_CLAUDE_OPUS_5 = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -1581,7 +1561,7 @@ const ANTHROPIC_CLAUDE_OPUS_5_BATCH = {
     text: {
       input: {
         normal: 2.5,
-        cached: 3.375,
+        cached: 0.25,
       },
       output: {
         normal: 12.5,
@@ -1598,7 +1578,6 @@ const ANTHROPIC_CLAUDE_OPUS_5_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1611,7 +1590,7 @@ const ANTHROPIC_CLAUDE_OPUS_5_5 = {
     text: {
       input: {
         normal: 4,
-        cached: 5.2,
+        cached: 0.2,
       },
       output: {
         normal: 20,
@@ -1640,7 +1619,7 @@ const ANTHROPIC_CLAUDE_OPUS_5_5_BATCH = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -1657,7 +1636,6 @@ const ANTHROPIC_CLAUDE_SONNET_4_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1672,7 +1650,7 @@ const ANTHROPIC_CLAUDE_SONNET_4_5 = {
     text: {
       input: {
         normal: 3,
-        cached: 4.05,
+        cached: 0.3,
       },
       output: {
         normal: 15,
@@ -1703,7 +1681,7 @@ const ANTHROPIC_CLAUDE_SONNET_4_5_BATCH = {
     text: {
       input: {
         normal: 1.5,
-        cached: 2.025,
+        cached: 0.15,
       },
       output: {
         normal: 7.5,
@@ -1720,7 +1698,6 @@ const ANTHROPIC_CLAUDE_SONNET_4_6 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1735,7 +1712,7 @@ const ANTHROPIC_CLAUDE_SONNET_4_6 = {
     text: {
       input: {
         normal: 3,
-        cached: 4.05,
+        cached: 0.3,
       },
       output: {
         normal: 15,
@@ -1766,7 +1743,7 @@ const ANTHROPIC_CLAUDE_SONNET_4_6_BATCH = {
     text: {
       input: {
         normal: 1.5,
-        cached: 2.025,
+        cached: 0.15,
       },
       output: {
         normal: 7.5,
@@ -1783,7 +1760,6 @@ const ANTHROPIC_CLAUDE_SONNET_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1796,7 +1772,7 @@ const ANTHROPIC_CLAUDE_SONNET_5 = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 10,
@@ -1825,7 +1801,7 @@ const ANTHROPIC_CLAUDE_SONNET_5_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.35,
+        cached: 0.1,
       },
       output: {
         normal: 5,
@@ -1842,7 +1818,6 @@ const ANTHROPIC_CLAUDE_SONNET_5_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'stop',
@@ -1855,7 +1830,7 @@ const ANTHROPIC_CLAUDE_SONNET_5_5 = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -1884,7 +1859,7 @@ const ANTHROPIC_CLAUDE_SONNET_5_5_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -2529,7 +2504,6 @@ const DEEPSEEK_DEEPSEEK_V4_FLASH = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -2675,7 +2649,6 @@ const DEEPSEEK_DEEPSEEK_V4_PRO = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -2787,7 +2760,6 @@ const DEEPSEEK_DEEPSEEK_V4_1_FLASH_1017 = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'parallelToolCalls',
       'presencePenalty',
@@ -2985,7 +2957,7 @@ const GOOGLE_GEMINI_2_5_FLASH = {
     text: {
       input: {
         normal: 0.3,
-        cached: 0.1133333333,
+        cached: 0.03,
       },
       output: {
         normal: 2.5,
@@ -3015,7 +2987,7 @@ const GOOGLE_GEMINI_2_5_FLASH_IMAGE = {
     text: {
       input: {
         normal: 0.3,
-        cached: 0.1133333333,
+        cached: 0.03,
       },
       output: {
         normal: 2.5,
@@ -3047,7 +3019,7 @@ const GOOGLE_GEMINI_2_5_FLASH_LITE = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.0933333333,
+        cached: 0.01,
       },
       output: {
         normal: 0.4,
@@ -3078,7 +3050,7 @@ const GOOGLE_GEMINI_2_5_PRO = {
     text: {
       input: {
         normal: 1.25,
-        cached: 0.5,
+        cached: 0.125,
       },
       output: {
         normal: 10,
@@ -3110,7 +3082,7 @@ const GOOGLE_GEMINI_2_5_PRO_PREVIEW = {
     text: {
       input: {
         normal: 1.25,
-        cached: 0.5,
+        cached: 0.125,
       },
       output: {
         normal: 10,
@@ -3142,7 +3114,7 @@ const GOOGLE_GEMINI_3_FLASH_PREVIEW = {
     text: {
       input: {
         normal: 0.5,
-        cached: 0.13333333330000002,
+        cached: 0.05,
       },
       output: {
         normal: 3,
@@ -3206,7 +3178,7 @@ const GOOGLE_GEMINI_3_PRO_IMAGE = {
     text: {
       input: {
         normal: 2,
-        cached: 0.575,
+        cached: 0.2,
       },
       output: {
         normal: 12,
@@ -3237,7 +3209,7 @@ const GOOGLE_GEMINI_3_PRO_IMAGE_PREVIEW = {
     text: {
       input: {
         normal: 2,
-        cached: 0.575,
+        cached: 0.2,
       },
       output: {
         normal: 12,
@@ -3329,7 +3301,7 @@ const GOOGLE_GEMINI_3_1_FLASH_LITE = {
     text: {
       input: {
         normal: 0.25,
-        cached: 0.1083333333,
+        cached: 0.025,
       },
       output: {
         normal: 1.5,
@@ -3390,7 +3362,7 @@ const GOOGLE_GEMINI_3_1_FLASH_LITE_PREVIEW = {
     text: {
       input: {
         normal: 0.25,
-        cached: 0.1083333333,
+        cached: 0.025,
       },
       output: {
         normal: 1.5,
@@ -3454,7 +3426,7 @@ const GOOGLE_GEMINI_3_1_PRO_PREVIEW = {
     text: {
       input: {
         normal: 2,
-        cached: 0.575,
+        cached: 0.2,
       },
       output: {
         normal: 12,
@@ -3485,7 +3457,7 @@ const GOOGLE_GEMINI_3_1_PRO_PREVIEW_CUSTOMTOOLS = {
     text: {
       input: {
         normal: 2,
-        cached: 0.575,
+        cached: 0.2,
       },
       output: {
         normal: 12,
@@ -3549,7 +3521,7 @@ const GOOGLE_GEMINI_3_5_FLASH = {
     text: {
       input: {
         normal: 1.5,
-        cached: 0.2333333333,
+        cached: 0.15,
       },
       output: {
         normal: 9,
@@ -3581,7 +3553,7 @@ const GOOGLE_GEMINI_3_5_FLASH_LITE = {
     text: {
       input: {
         normal: 0.3,
-        cached: 0.1133333333,
+        cached: 0.03,
       },
       output: {
         normal: 2.5,
@@ -3675,7 +3647,7 @@ const GOOGLE_GEMINI_3_6_FLASH = {
     text: {
       input: {
         normal: 0.75,
-        cached: 0.1166666667,
+        cached: 0.075,
       },
       output: {
         normal: 3.75,
@@ -3705,7 +3677,7 @@ const GOOGLE_GEMINI_3_6_FLASH_BATCH = {
     text: {
       input: {
         normal: 0.375,
-        cached: 0.0791666667,
+        cached: 0.0375,
       },
       output: {
         normal: 1.875,
@@ -3737,7 +3709,7 @@ const GOOGLE_GEMINI_3_7_FLASH = {
     text: {
       input: {
         normal: 0.75,
-        cached: 0.1166666667,
+        cached: 0.075,
       },
       output: {
         normal: 3.75,
@@ -3767,7 +3739,7 @@ const GOOGLE_GEMINI_3_7_FLASH_BATCH = {
     text: {
       input: {
         normal: 0.375,
-        cached: 0.0791666667,
+        cached: 0.0375,
       },
       output: {
         normal: 1.875,
@@ -3799,7 +3771,7 @@ const GOOGLE_GEMINI_3_8_FLASH = {
     text: {
       input: {
         normal: 0.825,
-        cached: 0.12416666670000001,
+        cached: 0.0825,
       },
       output: {
         normal: 4.125,
@@ -3829,7 +3801,7 @@ const GOOGLE_GEMINI_3_8_FLASH_BATCH = {
     text: {
       input: {
         normal: 0.375,
-        cached: 0.0791666667,
+        cached: 0.0375,
       },
       output: {
         normal: 1.875,
@@ -3861,7 +3833,7 @@ const GOOGLE_GEMINI_4_ARGON = {
     text: {
       input: {
         normal: 2,
-        cached: 0.2875,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -3893,7 +3865,7 @@ const GOOGLE_GEMINI_4_ARGON_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 0.2375,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -3925,7 +3897,7 @@ const GOOGLE_GEMINI_4_CARBON = {
     text: {
       input: {
         normal: 2,
-        cached: 0.2875,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -3957,7 +3929,7 @@ const GOOGLE_GEMINI_4_CARBON_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 0.2375,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -3989,7 +3961,7 @@ const GOOGLE_GEMINI_4_HYDROGEN = {
     text: {
       input: {
         normal: 1.5,
-        cached: 0.1583333333,
+        cached: 0.075,
       },
       output: {
         normal: 7.5,
@@ -4021,7 +3993,7 @@ const GOOGLE_GEMINI_4_HYDROGEN_BATCH = {
     text: {
       input: {
         normal: 0.75,
-        cached: 0.12083333330000001,
+        cached: 0.0375,
       },
       output: {
         normal: 3.75,
@@ -4053,7 +4025,7 @@ const GOOGLE_GEMINI_4_NEON = {
     text: {
       input: {
         normal: 3,
-        cached: 0.2333333333,
+        cached: 0.15,
       },
       output: {
         normal: 15,
@@ -4085,7 +4057,7 @@ const GOOGLE_GEMINI_4_NEON_BATCH = {
     text: {
       input: {
         normal: 1.5,
-        cached: 0.1583333333,
+        cached: 0.075,
       },
       output: {
         normal: 7.5,
@@ -4331,7 +4303,6 @@ const GOOGLE_GEMMA_4_26B_A4B_IT = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -4399,7 +4370,6 @@ const GOOGLE_GEMMA_4_31B_IT = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
@@ -4911,7 +4881,6 @@ const LIQUID_LFM_2_5_24B_A2B = {
       'frequencyPenalty',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -4948,7 +4917,6 @@ const LIQUID_LFM_3_1_7B = {
       'frequencyPenalty',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -4984,7 +4952,6 @@ const LIQUID_LFM_3_1_7B_FREE = {
     supports: [
       'frequencyPenalty',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
@@ -5306,7 +5273,7 @@ const META_MUSE_EMBER = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.129,
+        cached: 0.004,
       },
       output: {
         normal: 0.5,
@@ -6614,13 +6581,7 @@ const MOONDREAM_MOONDREAM3_PREVIEW = {
   supports: {
     input: ['text', 'image'],
     output: ['text'],
-    supports: [
-      'maxCompletionTokens',
-      'maxCompletionTokens',
-      'reasoning',
-      'temperature',
-      'topP',
-    ],
+    supports: ['maxCompletionTokens', 'reasoning', 'temperature', 'topP'],
   },
   context_window: 32000,
   max_output_tokens: 4096,
@@ -6643,13 +6604,7 @@ const MOONDREAM_MOONDREAM3_1_9B_A2B = {
   supports: {
     input: ['text', 'image'],
     output: ['text'],
-    supports: [
-      'maxCompletionTokens',
-      'maxCompletionTokens',
-      'reasoning',
-      'temperature',
-      'topP',
-    ],
+    supports: ['maxCompletionTokens', 'reasoning', 'temperature', 'topP'],
   },
   context_window: 32000,
   max_output_tokens: 4096,
@@ -7750,7 +7705,6 @@ const OPENAI_GPT_4_1 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'responseFormat',
       'seed',
       'temperature',
@@ -7780,7 +7734,6 @@ const OPENAI_GPT_4_1_MINI = {
     input: ['image', 'text', 'document'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'responseFormat',
       'seed',
@@ -7935,7 +7888,6 @@ const OPENAI_GPT_4O = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'responseFormat',
       'seed',
@@ -8008,7 +7960,6 @@ const OPENAI_GPT_4O_2024_08_06 = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'responseFormat',
       'seed',
@@ -8080,7 +8031,6 @@ const OPENAI_GPT_4O_MINI = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'responseFormat',
@@ -8223,7 +8173,6 @@ const OPENAI_GPT_5 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -8317,7 +8266,6 @@ const OPENAI_GPT_5_MINI = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -8375,7 +8323,6 @@ const OPENAI_GPT_5_NANO = {
     input: ['text', 'image', 'document'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -8522,7 +8469,6 @@ const OPENAI_GPT_5_1 = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -8667,7 +8613,6 @@ const OPENAI_GPT_5_2 = {
     input: ['document', 'image', 'text'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -8837,7 +8782,6 @@ const OPENAI_GPT_5_3_CODEX = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -8866,7 +8810,6 @@ const OPENAI_GPT_5_4 = {
     input: ['text', 'image', 'document'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -8927,7 +8870,6 @@ const OPENAI_GPT_5_4_MINI = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -8986,7 +8928,6 @@ const OPENAI_GPT_5_4_NANO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9044,7 +8985,6 @@ const OPENAI_GPT_5_4_PRO = {
     input: ['text', 'image', 'document'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -9132,7 +9072,6 @@ const OPENAI_GPT_5_5 = {
     input: ['document', 'image', 'text'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -9250,7 +9189,6 @@ const OPENAI_GPT_5_6_LUNA = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9263,7 +9201,7 @@ const OPENAI_GPT_5_6_LUNA = {
     text: {
       input: {
         normal: 0.2,
-        cached: 0.27,
+        cached: 0.02,
       },
       output: {
         normal: 1.2,
@@ -9280,7 +9218,6 @@ const OPENAI_GPT_5_6_LUNA_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9293,7 +9230,7 @@ const OPENAI_GPT_5_6_LUNA_PRO = {
     text: {
       input: {
         normal: 0.2,
-        cached: 0.27,
+        cached: 0.02,
       },
       output: {
         normal: 1.2,
@@ -9368,7 +9305,6 @@ const OPENAI_GPT_5_6_SOL = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9381,7 +9317,7 @@ const OPENAI_GPT_5_6_SOL = {
     text: {
       input: {
         normal: 4,
-        cached: 5.4,
+        cached: 0.4,
       },
       output: {
         normal: 20,
@@ -9398,7 +9334,6 @@ const OPENAI_GPT_5_6_SOL_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9411,7 +9346,7 @@ const OPENAI_GPT_5_6_SOL_PRO = {
     text: {
       input: {
         normal: 4,
-        cached: 5.4,
+        cached: 0.4,
       },
       output: {
         normal: 20,
@@ -9440,7 +9375,7 @@ const OPENAI_GPT_5_6_SOL_PRO_BATCH = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 10,
@@ -9469,7 +9404,7 @@ const OPENAI_GPT_5_6_SOL_BATCH = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 10,
@@ -9486,7 +9421,6 @@ const OPENAI_GPT_5_6_TERRA = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9499,7 +9433,7 @@ const OPENAI_GPT_5_6_TERRA = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 12,
@@ -9516,7 +9450,6 @@ const OPENAI_GPT_5_6_TERRA_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9529,7 +9462,7 @@ const OPENAI_GPT_5_6_TERRA_PRO = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 12,
@@ -9604,7 +9537,6 @@ const OPENAI_GPT_6_ASTRA = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9617,7 +9549,7 @@ const OPENAI_GPT_6_ASTRA = {
     text: {
       input: {
         normal: 10,
-        cached: 13.5,
+        cached: 1,
       },
       output: {
         normal: 50,
@@ -9634,7 +9566,6 @@ const OPENAI_GPT_6_ASTRA_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9647,7 +9578,7 @@ const OPENAI_GPT_6_ASTRA_PRO = {
     text: {
       input: {
         normal: 10,
-        cached: 13.5,
+        cached: 1,
       },
       output: {
         normal: 50,
@@ -9676,7 +9607,7 @@ const OPENAI_GPT_6_ASTRA_PRO_BATCH = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -9705,7 +9636,7 @@ const OPENAI_GPT_6_ASTRA_BATCH = {
     text: {
       input: {
         normal: 5,
-        cached: 6.75,
+        cached: 0.5,
       },
       output: {
         normal: 25,
@@ -9722,7 +9653,6 @@ const OPENAI_GPT_6_LUNA = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9735,7 +9665,7 @@ const OPENAI_GPT_6_LUNA = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.135,
+        cached: 0.01,
       },
       output: {
         normal: 0.5,
@@ -9752,7 +9682,6 @@ const OPENAI_GPT_6_LUNA_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9765,7 +9694,7 @@ const OPENAI_GPT_6_LUNA_PRO = {
     text: {
       input: {
         normal: 0.1,
-        cached: 0.135,
+        cached: 0.01,
       },
       output: {
         normal: 0.5,
@@ -9794,7 +9723,7 @@ const OPENAI_GPT_6_LUNA_PRO_BATCH = {
     text: {
       input: {
         normal: 0.05,
-        cached: 0.0675,
+        cached: 0.005,
       },
       output: {
         normal: 0.25,
@@ -9823,7 +9752,7 @@ const OPENAI_GPT_6_LUNA_BATCH = {
     text: {
       input: {
         normal: 0.05,
-        cached: 0.0675,
+        cached: 0.005,
       },
       output: {
         normal: 0.25,
@@ -9840,7 +9769,6 @@ const OPENAI_GPT_6_SOL = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9853,7 +9781,7 @@ const OPENAI_GPT_6_SOL = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 10,
@@ -9870,7 +9798,6 @@ const OPENAI_GPT_6_SOL_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9883,7 +9810,7 @@ const OPENAI_GPT_6_SOL_PRO = {
     text: {
       input: {
         normal: 2,
-        cached: 2.7,
+        cached: 0.2,
       },
       output: {
         normal: 10,
@@ -9912,7 +9839,7 @@ const OPENAI_GPT_6_SOL_PRO_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.35,
+        cached: 0.1,
       },
       output: {
         normal: 5,
@@ -9941,7 +9868,7 @@ const OPENAI_GPT_6_SOL_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.35,
+        cached: 0.1,
       },
       output: {
         normal: 5,
@@ -9958,7 +9885,6 @@ const OPENAI_GPT_6_1_SOL = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -9971,7 +9897,7 @@ const OPENAI_GPT_6_1_SOL = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -9988,7 +9914,6 @@ const OPENAI_GPT_6_1_SOL_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10001,7 +9926,7 @@ const OPENAI_GPT_6_1_SOL_PRO = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -10030,7 +9955,7 @@ const OPENAI_GPT_6_1_SOL_PRO_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -10059,7 +9984,7 @@ const OPENAI_GPT_6_1_SOL_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -10076,7 +10001,6 @@ const OPENAI_GPT_6_1_TERRA = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10089,7 +10013,7 @@ const OPENAI_GPT_6_1_TERRA = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -10106,7 +10030,6 @@ const OPENAI_GPT_6_1_TERRA_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10119,7 +10042,7 @@ const OPENAI_GPT_6_1_TERRA_PRO = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -10148,7 +10071,7 @@ const OPENAI_GPT_6_1_TERRA_PRO_BATCH = {
     text: {
       input: {
         normal: 0.5,
-        cached: 0.65,
+        cached: 0.025,
       },
       output: {
         normal: 2.5,
@@ -10177,7 +10100,7 @@ const OPENAI_GPT_6_1_TERRA_BATCH = {
     text: {
       input: {
         normal: 0.5,
-        cached: 0.65,
+        cached: 0.025,
       },
       output: {
         normal: 2.5,
@@ -10194,7 +10117,6 @@ const OPENAI_GPT_6_2_ASTRA = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10207,7 +10129,7 @@ const OPENAI_GPT_6_2_ASTRA = {
     text: {
       input: {
         normal: 8,
-        cached: 10.4,
+        cached: 0.4,
       },
       output: {
         normal: 40,
@@ -10224,7 +10146,6 @@ const OPENAI_GPT_6_2_ASTRA_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10237,7 +10158,7 @@ const OPENAI_GPT_6_2_ASTRA_PRO = {
     text: {
       input: {
         normal: 8,
-        cached: 10.4,
+        cached: 0.4,
       },
       output: {
         normal: 40,
@@ -10266,7 +10187,7 @@ const OPENAI_GPT_6_2_ASTRA_PRO_BATCH = {
     text: {
       input: {
         normal: 4,
-        cached: 5.2,
+        cached: 0.2,
       },
       output: {
         normal: 20,
@@ -10295,7 +10216,7 @@ const OPENAI_GPT_6_2_ASTRA_BATCH = {
     text: {
       input: {
         normal: 4,
-        cached: 5.2,
+        cached: 0.2,
       },
       output: {
         normal: 20,
@@ -10312,7 +10233,6 @@ const OPENAI_GPT_6_2_SOL = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10325,7 +10245,7 @@ const OPENAI_GPT_6_2_SOL = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -10342,7 +10262,6 @@ const OPENAI_GPT_6_2_SOL_PRO = {
     output: ['text'],
     supports: [
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'reasoning',
       'responseFormat',
       'seed',
@@ -10355,7 +10274,7 @@ const OPENAI_GPT_6_2_SOL_PRO = {
     text: {
       input: {
         normal: 2,
-        cached: 2.6,
+        cached: 0.1,
       },
       output: {
         normal: 10,
@@ -10384,7 +10303,7 @@ const OPENAI_GPT_6_2_SOL_PRO_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -10413,7 +10332,7 @@ const OPENAI_GPT_6_2_SOL_BATCH = {
     text: {
       input: {
         normal: 1,
-        cached: 1.3,
+        cached: 0.05,
       },
       output: {
         normal: 5,
@@ -11284,7 +11203,7 @@ const QWEN_QWEN_PLUS = {
     text: {
       input: {
         normal: 0.26,
-        cached: 0.377,
+        cached: 0.052,
       },
       output: {
         normal: 0.78,
@@ -11598,7 +11517,7 @@ const QWEN_QWEN3_CODER_FLASH = {
     text: {
       input: {
         normal: 0.195,
-        cached: 0.28275,
+        cached: 0.039,
       },
       output: {
         normal: 0.975,
@@ -11943,7 +11862,6 @@ const QWEN_QWEN3_5_9B = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -12067,7 +11985,7 @@ const QWEN_QWEN3_5_PLUS_20260420 = {
     text: {
       input: {
         normal: 0.3,
-        cached: 0.375,
+        cached: 0,
       },
       output: {
         normal: 1.8,
@@ -12124,7 +12042,6 @@ const QWEN_QWEN3_6_35B_A3B = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -12178,7 +12095,7 @@ const QWEN_QWEN3_6_FLASH = {
     text: {
       input: {
         normal: 0.1875,
-        cached: 0.234375,
+        cached: 0,
       },
       output: {
         normal: 1.125,
@@ -12214,7 +12131,7 @@ const QWEN_QWEN3_6_PLUS = {
     text: {
       input: {
         normal: 0.325,
-        cached: 0.40625,
+        cached: 0,
       },
       output: {
         normal: 1.95,
@@ -12248,7 +12165,7 @@ const QWEN_QWEN3_7_FLASH = {
     text: {
       input: {
         normal: 0.03,
-        cached: 0.044,
+        cached: 0.006,
       },
       output: {
         normal: 0.13,
@@ -12284,7 +12201,7 @@ const QWEN_QWEN3_7_MAX = {
     text: {
       input: {
         normal: 1.475,
-        cached: 2.13875,
+        cached: 0.295,
       },
       output: {
         normal: 4.425,
@@ -12320,7 +12237,7 @@ const QWEN_QWEN3_7_PLUS = {
     text: {
       input: {
         normal: 0.32,
-        cached: 0.464,
+        cached: 0.064,
       },
       output: {
         normal: 1.28,
@@ -12412,7 +12329,6 @@ const QWEN_QWEN3_8_27B = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
@@ -12682,7 +12598,7 @@ const QWEN_QWEN4_MAX = {
     text: {
       input: {
         normal: 1.425,
-        cached: 1.8525,
+        cached: 0.07125,
       },
       output: {
         normal: 4.275,
@@ -13236,12 +13152,7 @@ const TENCENT_HY_MT2_1_8B = {
   supports: {
     input: ['text'],
     output: ['text'],
-    supports: [
-      'maxCompletionTokens',
-      'maxCompletionTokens',
-      'stop',
-      'temperature',
-    ],
+    supports: ['maxCompletionTokens', 'stop', 'temperature'],
   },
   context_window: 8192,
   max_output_tokens: 4096,
@@ -13264,13 +13175,7 @@ const TENCENT_HY_MT2_30B_A3B = {
   supports: {
     input: ['text'],
     output: ['text'],
-    supports: [
-      'maxCompletionTokens',
-      'maxCompletionTokens',
-      'responseFormat',
-      'stop',
-      'temperature',
-    ],
+    supports: ['maxCompletionTokens', 'responseFormat', 'stop', 'temperature'],
   },
   context_window: 8192,
   max_output_tokens: 4096,
@@ -13293,13 +13198,7 @@ const TENCENT_HY_MT2_7B = {
   supports: {
     input: ['text'],
     output: ['text'],
-    supports: [
-      'maxCompletionTokens',
-      'maxCompletionTokens',
-      'responseFormat',
-      'stop',
-      'temperature',
-    ],
+    supports: ['maxCompletionTokens', 'responseFormat', 'stop', 'temperature'],
   },
   context_window: 8192,
   max_output_tokens: 4096,
@@ -13323,7 +13222,6 @@ const TENCENT_HY3 = {
     input: ['text'],
     output: ['text'],
     supports: [
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'reasoning',
       'responseFormat',
@@ -13357,7 +13255,6 @@ const TENCENT_HY4 = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
@@ -13396,7 +13293,6 @@ const TENCENT_HY4_FLASH = {
       'logitBias',
       'logprobs',
       'maxCompletionTokens',
-      'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
       'responseFormat',
@@ -13431,7 +13327,6 @@ const TENCENT_HY4_PREVIEW = {
     output: ['text'],
     supports: [
       'frequencyPenalty',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
@@ -13606,7 +13501,6 @@ const THINKINGMACHINES_INKLING_2_MINI = {
       'frequencyPenalty',
       'logitBias',
       'logprobs',
-      'maxCompletionTokens',
       'maxCompletionTokens',
       'presencePenalty',
       'reasoning',
@@ -15088,7 +14982,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15097,7 +14990,6 @@ export type OpenRouterModelOptionsByName = {
   [_ANTHROPIC_CLAUDE_HAIKU_LATEST.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15108,7 +15000,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15117,7 +15008,6 @@ export type OpenRouterModelOptionsByName = {
   [_ANTHROPIC_CLAUDE_SONNET_LATEST.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15130,7 +15020,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'parallelToolCalls'
       | 'presencePenalty'
@@ -15223,7 +15112,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -15232,7 +15120,6 @@ export type OpenRouterModelOptionsByName = {
   [_OPENAI_GPT_LUNA_LATEST.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15243,7 +15130,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -15253,7 +15139,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -15262,7 +15147,6 @@ export type OpenRouterModelOptionsByName = {
   [_OPENAI_GPT_TERRA_LATEST.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15420,7 +15304,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15438,7 +15321,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_FABLE_5_1.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15458,7 +15340,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15476,7 +15357,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_HAIKU_4_5.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15499,7 +15379,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_HAIKU_5_5.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15539,7 +15418,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15559,7 +15437,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_OPUS_4_6.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15583,7 +15460,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15601,7 +15477,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_OPUS_4_8.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15621,7 +15496,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15640,7 +15514,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15658,7 +15531,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_SONNET_4_5.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15682,7 +15554,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15705,7 +15576,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'stop'
@@ -15723,7 +15593,6 @@ export type OpenRouterModelOptionsByName = {
   [ANTHROPIC_CLAUDE_SONNET_5_5.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -15991,7 +15860,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -16057,7 +15925,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -16109,7 +15976,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'parallelToolCalls'
       | 'presencePenalty'
@@ -16685,7 +16551,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -16713,7 +16578,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
@@ -16917,7 +16781,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -16934,7 +16797,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -16950,7 +16812,6 @@ export type OpenRouterModelOptionsByName = {
       OpenRouterBaseOptions,
       | 'frequencyPenalty'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
@@ -17599,20 +17460,12 @@ export type OpenRouterModelOptionsByName = {
   [MOONDREAM_MOONDREAM3_PREVIEW.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
-      | 'reasoning'
-      | 'temperature'
-      | 'topP'
+      'maxCompletionTokens' | 'reasoning' | 'temperature' | 'topP'
     >
   [MOONDREAM_MOONDREAM3_1_9B_A2B.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
-      | 'reasoning'
-      | 'temperature'
-      | 'topP'
+      'maxCompletionTokens' | 'reasoning' | 'temperature' | 'topP'
     >
   [MOONSHOTAI_KIMI_K2.id]: OpenRouterCommonOptions &
     Pick<
@@ -18053,7 +17906,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'responseFormat'
       | 'seed'
       | 'temperature'
@@ -18063,7 +17915,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_4_1_MINI.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'responseFormat'
       | 'seed'
@@ -18118,7 +17969,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'responseFormat'
       | 'seed'
@@ -18151,7 +18001,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'responseFormat'
       | 'seed'
@@ -18183,7 +18032,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'responseFormat'
@@ -18246,7 +18094,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18280,7 +18127,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18298,7 +18144,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_NANO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18345,7 +18190,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18390,7 +18234,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_2.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18442,7 +18285,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18451,7 +18293,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_4.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18472,7 +18313,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18491,7 +18331,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18509,7 +18348,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_4_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18537,7 +18375,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_5.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18575,7 +18412,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18584,7 +18420,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_6_LUNA_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18613,7 +18448,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18622,7 +18456,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_6_SOL_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18651,7 +18484,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18660,7 +18492,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_5_6_TERRA_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18689,7 +18520,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18698,7 +18528,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_ASTRA_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18727,7 +18556,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18736,7 +18564,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_LUNA_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18765,7 +18592,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18774,7 +18600,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_SOL_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18803,7 +18628,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18812,7 +18636,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_1_SOL_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18841,7 +18664,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18850,7 +18672,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_1_TERRA_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18879,7 +18700,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18888,7 +18708,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_2_ASTRA_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -18917,7 +18736,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
       | 'seed'
@@ -18926,7 +18744,6 @@ export type OpenRouterModelOptionsByName = {
   [OPENAI_GPT_6_2_SOL_PRO.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -19570,7 +19387,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -19650,7 +19466,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
@@ -19779,7 +19594,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
@@ -20075,32 +19889,20 @@ export type OpenRouterModelOptionsByName = {
       | 'topP'
     >
   [TENCENT_HY_MT2_1_8B.id]: OpenRouterCommonOptions &
-    Pick<
-      OpenRouterBaseOptions,
-      'maxCompletionTokens' | 'maxCompletionTokens' | 'stop' | 'temperature'
-    >
+    Pick<OpenRouterBaseOptions, 'maxCompletionTokens' | 'stop' | 'temperature'>
   [TENCENT_HY_MT2_30B_A3B.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
-      | 'responseFormat'
-      | 'stop'
-      | 'temperature'
+      'maxCompletionTokens' | 'responseFormat' | 'stop' | 'temperature'
     >
   [TENCENT_HY_MT2_7B.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
-      | 'responseFormat'
-      | 'stop'
-      | 'temperature'
+      'maxCompletionTokens' | 'responseFormat' | 'stop' | 'temperature'
     >
   [TENCENT_HY3.id]: OpenRouterCommonOptions &
     Pick<
       OpenRouterBaseOptions,
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'reasoning'
       | 'responseFormat'
@@ -20114,7 +19916,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
@@ -20133,7 +19934,6 @@ export type OpenRouterModelOptionsByName = {
       | 'logitBias'
       | 'logprobs'
       | 'maxCompletionTokens'
-      | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
       | 'responseFormat'
@@ -20148,7 +19948,6 @@ export type OpenRouterModelOptionsByName = {
     Pick<
       OpenRouterBaseOptions,
       | 'frequencyPenalty'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'
@@ -20223,7 +20022,6 @@ export type OpenRouterModelOptionsByName = {
       | 'frequencyPenalty'
       | 'logitBias'
       | 'logprobs'
-      | 'maxCompletionTokens'
       | 'maxCompletionTokens'
       | 'presencePenalty'
       | 'reasoning'

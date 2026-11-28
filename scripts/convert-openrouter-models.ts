@@ -238,9 +238,6 @@ function generateModelMetaString(model: OpenRouterModel): string {
   const inputCacheReadPrice = convertPricing(
     model.pricing.input_cache_read ?? '0',
   )
-  const inputCacheWritePrice = convertPricing(
-    model.pricing.input_cache_write ?? '0',
-  )
 
   const paramNameMap: Record<string, string> = {
     max_tokens: 'maxCompletionTokens',
@@ -276,6 +273,13 @@ function generateModelMetaString(model: OpenRouterModel): string {
     'web_search_options',
     'prediction',
   ])
+  const supportedParams = [
+    ...new Set(
+      (model.supported_parameters ?? [])
+        .filter((p) => !excludedParams.has(p))
+        .map((p) => paramNameMap[p] ?? p),
+    ),
+  ].map((p) => `'${p}'`)
 
   // Build the object as a formatted string
   const lines: Array<string> = []
@@ -289,14 +293,7 @@ function generateModelMetaString(model: OpenRouterModel): string {
   lines.push(
     `      output: [${outputModalities.map((m) => `'${m}'`).join(', ')}],`,
   )
-  lines.push(
-    `      supports: [${
-      model.supported_parameters
-        ?.filter((p) => !excludedParams.has(p))
-        .map((p) => `'${paramNameMap[p] ?? p}'`)
-        .join(', ') || ''
-    }],`,
-  )
+  lines.push(`      supports: [${supportedParams.join(', ')}],`)
   lines.push(`    },`)
 
   if (model.context_length) {
@@ -313,7 +310,7 @@ function generateModelMetaString(model: OpenRouterModel): string {
   lines.push(`      text: {`)
   lines.push(`        input: {`)
   lines.push(`          normal: ${inputPrice},`)
-  lines.push(`          cached: ${inputCacheReadPrice + inputCacheWritePrice},`)
+  lines.push(`          cached: ${inputCacheReadPrice},`)
   lines.push(`        },`)
   lines.push(`        output: {`)
   lines.push(`          normal: ${outputPrice},`)
@@ -323,14 +320,6 @@ function generateModelMetaString(model: OpenRouterModel): string {
   lines.push(`    },`)
   lines.push(`  } as const`)
 
-  const supportedParams =
-    model.supported_parameters
-      ?.map((p) => {
-        if (excludedParams.has(p)) return ''
-        const mapped = paramNameMap[p] ?? p
-        return `'${mapped}'`
-      })
-      .filter(Boolean) ?? []
   perModelProviderOptions[`${constName}.id`] =
     supportedParams.length > 0
       ? `OpenRouterCommonOptions & Pick<OpenRouterBaseOptions,${

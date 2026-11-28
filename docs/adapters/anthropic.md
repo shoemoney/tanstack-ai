@@ -269,6 +269,9 @@ const stream = chat({
 
 Per-model rules (enforced by the adapter's types):
 
+- `claude-opus-5-5` always uses adaptive thinking and does not accept sampling
+  parameters. Set `tool_choice` to `{ type: "auto" }` or `{ type: "none" }`.
+  Forced tool choices return an error. See [Opus 5.5 tool choice](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5#forced-tool-use-is-not-supported).
 - **`claude-sonnet-5`, `claude-opus-4-8`, `claude-opus-4-7`** — adaptive
   thinking with an explicit `{ type: "disabled" }` opt-out. The manual
   `{ type: "enabled", budget_tokens }` shape is rejected with a 400, and

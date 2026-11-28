@@ -1,6 +1,7 @@
 import { describe, it, expectTypeOf } from 'vitest'
 import type {
   OpenAIChatModelProviderOptionsByName,
+  OpenAIChatModelToolCapabilitiesByName,
   OpenAIModelInputModalitiesByName,
 } from '../src/model-meta'
 import type {
@@ -22,6 +23,30 @@ import type {
   TextPart,
   VideoPart,
 } from '@tanstack/ai'
+
+describe('GPT-6 provider tools', () => {
+  type SupportedTools =
+    | 'web_search'
+    | 'file_search'
+    | 'image_generation'
+    | 'code_interpreter'
+    | 'shell'
+    | 'apply_patch'
+    | 'computer_use'
+    | 'mcp'
+
+  it('gpt-6-luna accepts documented Responses tools', () => {
+    expectTypeOf<SupportedTools>().toExtend<
+      OpenAIChatModelToolCapabilitiesByName['gpt-6-luna'][number]
+    >()
+  })
+
+  it('gpt-6-sol accepts documented Responses tools', () => {
+    expectTypeOf<SupportedTools>().toExtend<
+      OpenAIChatModelToolCapabilitiesByName['gpt-6-sol'][number]
+    >()
+  })
+})
 
 /**
  * Helper type to construct InputModalitiesTypes from modalities array and metadata.

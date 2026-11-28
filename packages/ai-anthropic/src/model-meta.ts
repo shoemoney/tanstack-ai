@@ -15,6 +15,16 @@ import type {
   AnthropicToolChoiceOptions,
 } from './text/text-provider-options'
 
+// Opus 5.5 always thinks and rejects forced tool selection.
+type AnthropicUnforcedToolChoiceOptions = {
+  tool_choice?:
+    | Extract<
+        NonNullable<AnthropicToolChoiceOptions['tool_choice']>,
+        { type: 'auto' }
+      >
+    | { type: 'none' }
+}
+
 interface ModelMeta<
   TProviderOptions = unknown,
   TToolCapabilities = unknown,
@@ -660,7 +670,15 @@ const CLAUDE_OPUS_5_5 = {
   max_output_tokens: 128_000,
   supports: {
     input: ['text', 'image', 'document'],
-    tools: [],
+    tools: [
+      'web_search',
+      'web_fetch',
+      'code_execution',
+      'computer_use',
+      'bash',
+      'text_editor',
+      'memory',
+    ],
   },
   pricing: {
     input: {
@@ -679,7 +697,7 @@ const CLAUDE_OPUS_5_5 = {
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
     AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
+    AnthropicUnforcedToolChoiceOptions &
     AnthropicMaxTokensOptions &
     AnthropicOutputConfigOptions
 >
@@ -1030,7 +1048,7 @@ export type AnthropicChatModelProviderOptionsByName = {
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
     AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
+    AnthropicUnforcedToolChoiceOptions &
     AnthropicMaxTokensOptions &
     AnthropicOutputConfigOptions
   [CLAUDE_SONNET_5_5.id]: AnthropicCacheControlOptions &

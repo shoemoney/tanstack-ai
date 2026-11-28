@@ -8,3 +8,5 @@
 ---
 
 Update model metadata from OpenRouter API
+
+Correct normalized capabilities, cache-read prices, native provider tools, and Veo video retention.

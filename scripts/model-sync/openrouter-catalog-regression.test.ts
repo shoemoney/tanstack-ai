@@ -49,8 +49,9 @@ async function convert() {
 it('uses each normalized capability once in runtime and type metadata', async () => {
   const output = await convert()
   expect(output).toContain("supports: ['maxCompletionTokens', 'temperature']")
-  expect(output).toContain("'maxCompletionTokens' | 'temperature'")
-  expect(output).not.toContain("'maxCompletionTokens' | 'maxCompletionTokens'")
+  expect(output).toContain(
+    "[REGRESSION_CACHE_READER.id]: OpenRouterCommonOptions & Pick<OpenRouterBaseOptions,'maxCompletionTokens' | 'temperature'>;",
+  )
 })
 
 it('prices a cache read without adding cache creation', async () => {

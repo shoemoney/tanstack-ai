@@ -16,6 +16,7 @@ it('normalizes Veo retention while preserving other gateway metadata', async () 
     ),
     { id: 'other/video', data_retention_by_surface: { videos: 'zero' } },
   ]
+  const baseline = structuredClone(models)
   vi.stubGlobal('fetch', async () => ({
     ok: true,
     json: async () => ({ data: models }),
@@ -26,14 +27,14 @@ it('normalizes Veo retention while preserving other gateway metadata', async () 
     await vi.waitFor(() => expect(writeFile).toHaveBeenCalledOnce())
     const output = JSON.parse(String(vi.mocked(writeFile).mock.calls[0]?.[1]))
     expect(output).toEqual([
-      ...models.slice(0, 3).map((model) => ({
+      ...baseline.slice(0, 3).map((model) => ({
         ...model,
         data_retention_by_surface: {
           videos: 'provider_retained',
           responses: 'zero',
         },
       })),
-      models[3],
+      baseline[3],
     ])
   } finally {
     log.mockRestore()

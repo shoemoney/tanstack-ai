@@ -87,16 +87,21 @@ test('model sync writes unique capabilities and cache-read prices to a usable ca
         tsx,
         '--input-type=module',
         '--eval',
-        `const { REGRESSION_CACHE_READER: model } = await import(${JSON.stringify(pathToFileURL(catalog).href)});
-console.log(JSON.stringify({ supports: model.options.supports, cached: model.pricing.text.input.cached }));`,
+        `const { OPENROUTER_CHAT_MODELS: models } = await import(${JSON.stringify(pathToFileURL(catalog).href)});
+console.log(JSON.stringify(models));`,
       ],
       { cwd: workspace },
     )
-    expect(JSON.parse(stdout)).toEqual({
-      supports: ['maxCompletionTokens', 'temperature'],
-      cached: 1,
-    })
-    expect(await readFile(catalog, 'utf8')).toContain(
+    expect(JSON.parse(stdout)).toEqual([
+      'regression/cache-reader',
+      'openrouter/auto',
+    ])
+    const generated = await readFile(catalog, 'utf8')
+    expect(generated).toContain(
+      "supports: ['maxCompletionTokens', 'temperature']",
+    )
+    expect(generated).toContain('cached: 1,')
+    expect(generated).toContain(
       "[REGRESSION_CACHE_READER.id]: OpenRouterCommonOptions & Pick<OpenRouterBaseOptions,'maxCompletionTokens' | 'temperature'>;",
     )
   } finally {

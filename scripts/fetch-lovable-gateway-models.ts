@@ -58,6 +58,16 @@ async function main() {
 
   const allModels = json.data
   const validModels = allModels.filter(isValidModel)
+  // Veo keeps generated videos for two days, even when the gateway reports zero.
+  // https://ai.google.dev/gemini-api/docs/veo#limitations
+  for (const model of validModels) {
+    if (!model.id.startsWith('google/veo-')) continue
+    const surfaces = model.data_retention_by_surface
+    model.data_retention_by_surface = {
+      ...(typeof surfaces === 'object' && surfaces !== null ? surfaces : {}),
+      videos: 'provider_retained',
+    }
+  }
   const skipped = allModels.length - validModels.length
   if (skipped > 0) {
     console.log(`Skipped ${skipped} models missing a string id`)

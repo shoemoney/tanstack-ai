@@ -50,6 +50,19 @@ const stream = chat({
 
 `@tanstack/ai-openai` ships two text adapters that hit different OpenAI endpoints. `openaiText` (default) calls the Responses API (`/v1/responses`). `openaiChatCompletions` calls the older Chat Completions API (`/v1/chat/completions`).
 
+For `gpt-6-luna` and `gpt-6-sol`, use `openaiText` for provider tools.
+Function calling through `openaiChatCompletions` requires `reasoning_effort: "none"` for these models.
+The current `computerUseTool` helper is unavailable for these models.
+See the [Luna model rules](https://developers.openai.com/api/docs/models/gpt-6-luna) and [Sol model rules](https://developers.openai.com/api/docs/models/gpt-6-sol).
+
+The same seven provider tools are available through `openaiText` for
+[`gpt-6.1-sol`](https://developers.openai.com/api/docs/models/gpt-6.1-sol),
+[`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra),
+[`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and
+[`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
+GPT-6.1 Sol and both GPT-6.2 models require reasoning and reject `reasoning.effort: "none"`.
+Provider-tool support for the catalog's `-pro` variants remains unverified.
+
 Pick whichever fits your wire format and feature needs:
 
 | | `openaiText` (Responses) | `openaiChatCompletions` (Chat Completions) |

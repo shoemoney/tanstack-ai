@@ -8,6 +8,17 @@ import type {
 } from './text/text-provider-options'
 import type { GeminiEmbeddingProviderOptions } from './embedding/embedding-provider-options'
 
+type Gemini4ProviderOptions<TThinkingLevel extends string> =
+  GeminiToolConfigOptions &
+    GeminiSafetyOptions &
+    Omit<GeminiCommonConfigOptions, 'temperature' | 'topP' | 'topK'> &
+    GeminiStructuredOutputOptions & {
+      thinkingConfig?: Omit<
+        NonNullable<GeminiThinkingOptions['thinkingConfig']>,
+        'thinkingBudget' | 'thinkingLevel'
+      > & { thinkingLevel?: TThinkingLevel }
+    }
+
 interface ModelMeta<TProviderOptions = unknown> {
   name: string
   supports: {
@@ -1085,7 +1096,149 @@ const GEMINI_3_5_FLASH_LITE = {
     GeminiThinkingOptions
 >
 
+const GEMINI_4_ARGON = {
+  name: 'gemini-4-argon',
+  max_input_tokens: 1_048_576,
+  max_output_tokens: 65_536,
+  supports: {
+    input: ['audio', 'document', 'image', 'text', 'video'],
+    output: ['text'],
+    capabilities: ['function_calling', 'structured_output', 'thinking'],
+    tools: [
+      'code_execution',
+      'file_search',
+      'google_search',
+      'google_maps',
+      'url_context',
+      'computer_use',
+    ],
+  },
+  pricing: {
+    input: {
+      normal: 4,
+      cached: 0.2,
+    },
+    output: {
+      normal: 20,
+    },
+  },
+} as const satisfies ModelMeta<
+  Gemini4ProviderOptions<'LOW' | 'MEDIUM' | 'HIGH'>
+>
+
+const GEMINI_4_CARBON = {
+  name: 'gemini-4-carbon',
+  max_input_tokens: 1_048_576,
+  max_output_tokens: 65_536,
+  supports: {
+    input: ['audio', 'document', 'image', 'text', 'video'],
+    output: ['text'],
+    capabilities: ['function_calling', 'structured_output', 'thinking'],
+    tools: [
+      'code_execution',
+      'file_search',
+      'google_search',
+      'google_maps',
+      'url_context',
+      'computer_use',
+    ],
+  },
+  pricing: {
+    input: {
+      normal: 4,
+      cached: 0.2,
+    },
+    output: {
+      normal: 20,
+    },
+  },
+} as const satisfies ModelMeta<
+  Gemini4ProviderOptions<'LOW' | 'MEDIUM' | 'HIGH'>
+>
+
+const GEMINI_4_HYDROGEN = {
+  name: 'gemini-4-hydrogen',
+  max_input_tokens: 1_048_576,
+  max_output_tokens: 65_536,
+  supports: {
+    input: ['audio', 'document', 'image', 'text', 'video'],
+    output: ['text'],
+    capabilities: ['function_calling', 'structured_output', 'thinking'],
+    tools: [
+      'code_execution',
+      'file_search',
+      'google_search',
+      'google_maps',
+      'url_context',
+      'computer_use',
+    ],
+  },
+  pricing: {
+    input: {
+      normal: 1.5,
+      cached: 0.075,
+    },
+    output: {
+      normal: 7.5,
+    },
+  },
+} as const satisfies ModelMeta<
+  Gemini4ProviderOptions<'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH'>
+>
+
+const GEMINI_4_NEON = {
+  name: 'gemini-4-neon',
+  max_input_tokens: 1_048_576,
+  max_output_tokens: 65_536,
+  supports: {
+    input: ['audio', 'document', 'image', 'text', 'video'],
+    output: ['text'],
+    capabilities: ['function_calling', 'structured_output', 'thinking'],
+    tools: [
+      'code_execution',
+      'file_search',
+      'google_search',
+      'google_maps',
+      'url_context',
+      'computer_use',
+    ],
+  },
+  pricing: {
+    input: {
+      normal: 3,
+      cached: 0.15,
+    },
+    output: {
+      normal: 15,
+    },
+  },
+} as const satisfies ModelMeta<
+  Gemini4ProviderOptions<'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH'>
+>
+
+const GEMINI_OMNI_1_2_FLASH = {
+  name: 'gemini-omni-1.2-flash',
+  max_input_tokens: 131_072,
+  max_output_tokens: 65_536,
+  supports: {
+    input: ['text', 'image', 'video'],
+    output: ['video', 'audio', 'text'],
+  },
+  pricing: {
+    input: {
+      normal: 1.5,
+    },
+    output: {
+      normal: 9,
+    },
+  },
+} as const satisfies ModelMeta
+
 export const GEMINI_MODELS = [
+  GEMINI_4_ARGON.name,
+  GEMINI_4_CARBON.name,
+  GEMINI_4_HYDROGEN.name,
+  GEMINI_4_NEON.name,
   GEMINI_3_8_FLASH.name,
   GEMINI_3_7_FLASH.name,
   GEMINI_3_6_FLASH.name,
@@ -1222,6 +1375,7 @@ export type GeminiTTSVoice = (typeof GEMINI_TTS_VOICES)[number]
  * @experimental Video generation is an experimental feature and may change.
  */
 export const GEMINI_VIDEO_MODELS = [
+  GEMINI_OMNI_1_2_FLASH.name,
   VEO_3_1_PREVIEW.name,
   VEO_3_1_FAST_PREVIEW.name,
   VEO_3_1_LITE_PREVIEW.name,
@@ -1237,6 +1391,7 @@ export const GEMINI_VIDEO_MODELS = [
  * @experimental Omni video generation is an experimental feature and may change.
  */
 export const GEMINI_INTERACTIONS_VIDEO_MODELS = [
+  GEMINI_OMNI_1_2_FLASH.name,
   GEMINI_OMNI_1_1_FLASH.name,
   GEMINI_OMNI_FLASH_PREVIEW.name,
 ] as const
@@ -1338,6 +1493,14 @@ export type GeminiChatModelProviderOptionsByName = {
     GeminiCachedContentOptions &
     GeminiStructuredOutputOptions &
     GeminiThinkingOptions
+  [GEMINI_4_ARGON.name]: Gemini4ProviderOptions<'LOW' | 'MEDIUM' | 'HIGH'>
+  [GEMINI_4_CARBON.name]: Gemini4ProviderOptions<'LOW' | 'MEDIUM' | 'HIGH'>
+  [GEMINI_4_HYDROGEN.name]: Gemini4ProviderOptions<
+    'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH'
+  >
+  [GEMINI_4_NEON.name]: Gemini4ProviderOptions<
+    'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH'
+  >
 }
 
 /**
@@ -1357,6 +1520,10 @@ export type GeminiChatModelToolCapabilitiesByName = {
   [GEMINI_2_5_PRO.name]: typeof GEMINI_2_5_PRO.supports.tools
   [GEMINI_2_5_FLASH.name]: typeof GEMINI_2_5_FLASH.supports.tools
   [GEMINI_2_5_FLASH_LITE.name]: typeof GEMINI_2_5_FLASH_LITE.supports.tools
+  [GEMINI_4_ARGON.name]: typeof GEMINI_4_ARGON.supports.tools
+  [GEMINI_4_CARBON.name]: typeof GEMINI_4_CARBON.supports.tools
+  [GEMINI_4_HYDROGEN.name]: typeof GEMINI_4_HYDROGEN.supports.tools
+  [GEMINI_4_NEON.name]: typeof GEMINI_4_NEON.supports.tools
 }
 
 /**
@@ -1388,4 +1555,8 @@ export type GeminiModelInputModalitiesByName = {
 
   // Models with text, image, audio, video (no document)
   [GEMINI_2_5_FLASH.name]: typeof GEMINI_2_5_FLASH.supports.input
+  [GEMINI_4_ARGON.name]: typeof GEMINI_4_ARGON.supports.input
+  [GEMINI_4_CARBON.name]: typeof GEMINI_4_CARBON.supports.input
+  [GEMINI_4_HYDROGEN.name]: typeof GEMINI_4_HYDROGEN.supports.input
+  [GEMINI_4_NEON.name]: typeof GEMINI_4_NEON.supports.input
 }

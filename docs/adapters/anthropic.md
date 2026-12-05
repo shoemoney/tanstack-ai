@@ -269,6 +269,16 @@ const stream = chat({
 
 Per-model rules (enforced by the adapter's types):
 
+- `claude-opus-5-5` always uses adaptive thinking and does not accept sampling
+  parameters. Set `tool_choice` to `{ type: "auto" }` or `{ type: "none" }`.
+  Forced tool choices return an error. The current `computerUseTool` helper has no compatible version for this model. See [Opus 5.5 tool choice](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5#forced-tool-use-is-not-supported).
+- [`claude-fable-5-2`](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2)
+  also requires adaptive thinking and accepts only `auto` or `none` tool choice.
+- [`claude-sonnet-5-5`](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5)
+  accepts adaptive or `between_tools` thinking and only `auto` or `none` tool choice.
+  With `between_tools`, effort must be `low`, `medium` or `high`.
+- [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5)
+  accepts adaptive or disabled thinking. It rejects manual budgets and sampling parameters.
 - **`claude-sonnet-5`, `claude-opus-4-8`, `claude-opus-4-7`** — adaptive
   thinking with an explicit `{ type: "disabled" }` opt-out. The manual
   `{ type: "enabled", budget_tokens }` shape is rejected with a 400, and

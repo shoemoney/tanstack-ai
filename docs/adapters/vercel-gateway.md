@@ -182,7 +182,7 @@ import { generateImage } from "@tanstack/ai"
 import { vercelGatewayImage } from "@tanstack/ai-vercel-gateway"
 
 const result = await generateImage({
-  adapter: vercelGatewayImage("openai/gpt-image-1"),
+  adapter: vercelGatewayImage("openai/gpt-image-2.6-sunburst"),
   prompt: "a red guitar",
 })
 ```

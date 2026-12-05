@@ -109,6 +109,41 @@ console.log(JSON.stringify(models));`,
   }
 })
 
+test('native model sync preserves curated metadata through a real CLI roundtrip', async () => {
+  const workspace = await createWorkspace()
+  const metadataFiles = ['openai', 'anthropic', 'gemini', 'grok'].map(
+    (provider) => 'packages/ai-' + provider + '/src/model-meta.ts',
+  )
+  try {
+    for (const file of [
+      'scripts/sync-provider-models.ts',
+      'scripts/model-sync/native-insert.ts',
+      'scripts/model-sync/provider-supports.ts',
+      'scripts/openrouter.models.json',
+      'scripts/.sync-models-last-run',
+      ...metadataFiles,
+    ]) {
+      await mkdir(dirname(join(workspace, file)), { recursive: true })
+      await copyFile(join(repoRoot, file), join(workspace, file))
+    }
+    await mkdir(join(workspace, '.changeset'))
+    const before = await Promise.all(
+      metadataFiles.map((file) => readFile(join(workspace, file), 'utf8')),
+    )
+    await run(
+      process.execPath,
+      ['--import', tsx, 'scripts/sync-provider-models.ts'],
+      { cwd: workspace },
+    )
+    const after = await Promise.all(
+      metadataFiles.map((file) => readFile(join(workspace, file), 'utf8')),
+    )
+    expect(after).toEqual(before)
+  } finally {
+    await rm(workspace, { recursive: true, force: true })
+  }
+})
+
 test('model sync fetches Veo metadata and persists retention without changing other data', async () => {
   const workspace = await createWorkspace()
   const models = [

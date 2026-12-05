@@ -1,9 +1,15 @@
 import { describe, it, expect, expectTypeOf } from 'vitest'
-import { GEMINI_MODELS, GEMINI_TTS_MODELS } from '../src/model-meta'
+import {
+  GEMINI_MODELS,
+  GEMINI_TTS_MODELS,
+  GEMINI_VIDEO_MODELS,
+  GEMINI_INTERACTIONS_VIDEO_MODELS,
+} from '../src/model-meta'
 import { createGeminiChat } from '../src'
 import { createGeminiTextInteractions } from '../src/experimental'
 import type {
   GeminiChatModelProviderOptionsByName,
+  GeminiChatModelToolCapabilitiesByName,
   GeminiModelInputModalitiesByName,
 } from '../src/model-meta'
 import type {
@@ -54,6 +60,68 @@ type BaseOptions = GeminiToolConfigOptions &
   GeminiCachedContentOptions
 
 describe('Gemini Model Provider Options Type Assertions', () => {
+  it('curates each Gemini 4 helper and configuration contract', () => {
+    type Models =
+      | 'gemini-4-argon'
+      | 'gemini-4-carbon'
+      | 'gemini-4-hydrogen'
+      | 'gemini-4-neon'
+    type ToolsByModel = {
+      [Model in Models]: GeminiChatModelToolCapabilitiesByName[Model][number]
+    }
+    expectTypeOf<ToolsByModel>().toEqualTypeOf<
+      Record<
+        Models,
+        | 'code_execution'
+        | 'file_search'
+        | 'google_search'
+        | 'google_maps'
+        | 'url_context'
+        | 'computer_use'
+      >
+    >()
+    type UnsupportedByModel = {
+      [Model in Models]: Extract<
+        keyof GeminiChatModelProviderOptionsByName[Model],
+        'cachedContent' | 'temperature' | 'topP' | 'topK'
+      >
+    }
+    expectTypeOf<UnsupportedByModel>().toEqualTypeOf<Record<Models, never>>()
+    type ThinkingKeysByModel = {
+      [Model in Models]: keyof NonNullable<
+        GeminiChatModelProviderOptionsByName[Model]['thinkingConfig']
+      >
+    }
+    expectTypeOf<ThinkingKeysByModel>().toEqualTypeOf<
+      Record<Models, 'thinkingLevel' | 'includeThoughts'>
+    >()
+  })
+
+  it('restricts Gemini 4 thinking levels by model', () => {
+    type Models =
+      | 'gemini-4-argon'
+      | 'gemini-4-carbon'
+      | 'gemini-4-hydrogen'
+      | 'gemini-4-neon'
+    type LevelByModel = {
+      [Model in Models]: NonNullable<
+        GeminiChatModelProviderOptionsByName[Model]['thinkingConfig']
+      >['thinkingLevel']
+    }
+    expectTypeOf<LevelByModel>().toEqualTypeOf<{
+      'gemini-4-argon': 'LOW' | 'MEDIUM' | 'HIGH' | undefined
+      'gemini-4-carbon': 'LOW' | 'MEDIUM' | 'HIGH' | undefined
+      'gemini-4-hydrogen': 'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH' | undefined
+      'gemini-4-neon': 'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH' | undefined
+    }>()
+  })
+
+  it('registers Omni 1.2 only on the Interactions video path', () => {
+    expect(GEMINI_MODELS).not.toContain('gemini-omni-1.2-flash')
+    expect(GEMINI_VIDEO_MODELS).toContain('gemini-omni-1.2-flash')
+    expect(GEMINI_INTERACTIONS_VIDEO_MODELS).toContain('gemini-omni-1.2-flash')
+  })
+
   it('registers gemini-3.8-flash with thinking, structured output, and multimodal input', () => {
     const adapter = createGeminiChat('gemini-3.8-flash', 'test-key')
     expect(GEMINI_MODELS).toContain('gemini-3.8-flash')

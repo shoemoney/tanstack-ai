@@ -272,6 +272,7 @@ function generateModelMetaString(model: OpenRouterModel): string {
     'verbosity',
     'web_search_options',
     'prediction',
+    'strict_tool_schemas',
   ])
   const supportedParams = [
     ...new Set(

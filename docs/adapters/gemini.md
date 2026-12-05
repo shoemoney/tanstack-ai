@@ -41,6 +41,18 @@ Use `gemini-3.8-flash` for chat with multimodal input, thinking, and built-in to
 
 For Gemini 3.8 Flash, set `modelOptions.thinkingConfig.thinkingLevel` to `LOW`, `MEDIUM`, or `HIGH`. The Interactions adapter uses `modelOptions.generation_config.thinking_level` with `low`, `medium`, or `high`. Gemini 3.8 Flash does not accept the `minimal` thinking level.
 
+Gemini 4 Argon, Carbon, Hydrogen and Neon support the six existing provider tools,
+including Google Maps and computer use. They use implicit caching, not `cachedContent`,
+and ignore sampling parameters. The synchronous output limit is 65,536 tokens.
+Argon and Carbon accept `LOW`, `MEDIUM` or `HIGH` thinking levels.
+Hydrogen and Neon also accept `XHIGH`; use levels instead of `thinkingBudget`.
+See the [Gemini 4 model contracts](https://aistudio.google.com/docs/models#gemini-4)
+and [thinking levels](https://aistudio.google.com/docs/thinking?generate-content=true).
+
+Use `geminiVideo("gemini-omni-1.2-flash")` for
+[Omni 1.2 video generation](https://aistudio.google.com/docs/models/gemini-omni-flash).
+It uses the Interactions API and supports 3 to 15 seconds, rather than the text adapter.
+
 ```typescript
 import { chat } from "@tanstack/ai";
 import { geminiText } from "@tanstack/ai-gemini";

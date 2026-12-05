@@ -43,9 +43,7 @@ import { openRouterText } from '@tanstack/ai-openrouter'
 
 const messages = [{ role: 'user' as const, content: 'Hello' }]
 
-// Options are narrowed per model from OpenRouter's published metadata —
-// e.g. 'anthropic/claude-sonnet-4' only accepts temperature/topP/
-// maxCompletionTokens/stop/toolChoice/reasoning. This model takes the full set.
+// OpenRouter narrows options to each model's published metadata.
 chat({
   adapter: openRouterText('deepseek/deepseek-v4-pro'),
   messages,
@@ -76,9 +74,6 @@ chat({
     models: ['deepseek/deepseek-v4-flash'], // fallbacks, tried in order
     provider: { order: ['DeepSeek'], allowFallbacks: true },
     plugins: [{ id: 'web' }], // web search
-    // Logprobs
-    logprobs: true,
-    topLogprobs: 5,
   },
 })
 ```

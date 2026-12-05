@@ -7,6 +7,7 @@ import {
 } from '../src/model-meta'
 import type {
   AnthropicChatModelProviderOptionsByName,
+  AnthropicChatModelToolCapabilitiesByName,
   AnthropicModelInputModalitiesByName,
 } from '../src/model-meta'
 import type { AnthropicMessageMetadataByModality } from '../src/message-types'
@@ -76,6 +77,92 @@ type AdaptiveEraModel =
   | 'claude-sonnet-5'
 
 describe('Anthropic Model Provider Options Type Assertions', () => {
+  describe('new Claude native contracts', () => {
+    it('exposes the compatible helper union for each model', () => {
+      type Models =
+        | 'claude-fable-5-2'
+        | 'claude-haiku-5-5'
+        | 'claude-sonnet-5-5'
+      type ToolsByModel = {
+        [Model in Models]: AnthropicChatModelToolCapabilitiesByName[Model][number]
+      }
+      expectTypeOf<ToolsByModel>().toEqualTypeOf<
+        Record<
+          Models,
+          | 'web_search'
+          | 'web_fetch'
+          | 'code_execution'
+          | 'bash'
+          | 'text_editor'
+          | 'memory'
+        >
+      >()
+    })
+
+    it('rejects forced tool choice on Fable 5.2 and Sonnet 5.5', () => {
+      type Models = 'claude-fable-5-2' | 'claude-sonnet-5-5'
+      type ChoiceByModel = {
+        [Model in Models]: NonNullable<
+          AnthropicChatModelProviderOptionsByName[Model]['tool_choice']
+        >['type']
+      }
+      expectTypeOf<ChoiceByModel>().toEqualTypeOf<
+        Record<Models, 'auto' | 'none'>
+      >()
+    })
+
+    it('limits Sonnet between_tools thinking to low, medium or high effort', () => {
+      type Options =
+        AnthropicChatModelProviderOptionsByName['claude-sonnet-5-5']
+      expectTypeOf<NonNullable<Options['thinking']>['type']>().toEqualTypeOf<
+        'adaptive' | 'between_tools'
+      >()
+      expectTypeOf<{
+        thinking: { type: 'between_tools' }
+        output_config: { effort: 'high' }
+      }>().toExtend<Options>()
+      expectTypeOf<{
+        thinking: { type: 'between_tools' }
+        output_config: { effort: 'max' }
+      }>().not.toExtend<Options>()
+      expectTypeOf<{
+        thinking: { type: 'adaptive' }
+        output_config: { effort: 'max' }
+      }>().toExtend<Options>()
+    })
+  })
+
+  describe('Claude Opus 5.5', () => {
+    type Options = AnthropicChatModelProviderOptionsByName['claude-opus-5-5']
+
+    it('accepts auto and none while rejecting forced tool choices', () => {
+      expectTypeOf<NonNullable<Options['tool_choice']>['type']>().toEqualTypeOf<
+        'auto' | 'none'
+      >()
+    })
+
+    it('keeps adaptive thinking and output config without sampling', () => {
+      expectTypeOf<Options>().toExtend<AnthropicAdaptiveOnlyThinkingOptions>()
+      expectTypeOf<Options>().toExtend<AnthropicOutputConfigOptions>()
+      expectTypeOf<Options>().not.toHaveProperty('temperature')
+      expectTypeOf<Options>().not.toHaveProperty('top_p')
+      expectTypeOf<Options>().not.toHaveProperty('top_k')
+    })
+
+    it('exposes compatible provider tools', () => {
+      expectTypeOf<
+        | 'web_search'
+        | 'web_fetch'
+        | 'code_execution'
+        | 'bash'
+        | 'text_editor'
+        | 'memory'
+      >().toEqualTypeOf<
+        AnthropicChatModelToolCapabilitiesByName['claude-opus-5-5'][number]
+      >()
+    })
+  })
+
   describe('Pre-4.6 models — budget-based extended thinking + sampling', () => {
     it('expose thinking, service_tier, sampling, and base options', () => {
       expectTypeOf<

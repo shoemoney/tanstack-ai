@@ -138,7 +138,6 @@ const _DEEPSEEK_DEEPSEEK_FLASH_LATEST = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -3056,7 +3055,6 @@ const DEEPSEEK_DEEPSEEK_V4_1_FLASH_1017 = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -3094,7 +3092,6 @@ const DEEPSEEK_DEEPSEEK_V4_1_FLASH_1017_BATCH = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -11253,7 +11250,6 @@ const QWEN_QWEN3_32B = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -12184,7 +12180,6 @@ const QWEN_QWEN3_8_27B = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -12221,7 +12216,6 @@ const QWEN_QWEN3_8_27B_BATCH = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topP',
@@ -14011,7 +14005,6 @@ const XIAOMI_MIMO_V2_6_FLASH = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -14519,7 +14512,6 @@ const Z_AI_GLM_5_3 = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -14765,7 +14757,6 @@ const Z_AI_GLM_5_3_BATCH = {
       'responseFormat',
       'seed',
       'stop',
-      'strict_tool_schemas',
       'temperature',
       'toolChoice',
       'topLogprobs',
@@ -14905,7 +14896,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -15970,7 +15960,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -15988,7 +15977,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -19012,7 +19000,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -19423,7 +19410,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -19440,7 +19426,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topP'
@@ -20107,7 +20092,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -20315,7 +20299,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'
@@ -20421,7 +20404,6 @@ export type OpenRouterModelOptionsByName = {
       | 'responseFormat'
       | 'seed'
       | 'stop'
-      | 'strict_tool_schemas'
       | 'temperature'
       | 'toolChoice'
       | 'topLogprobs'

@@ -176,6 +176,9 @@ export async function POST(request: Request) {
 
 ## Model Options
 
+`grok-4.7` has no model-level text output limit. You can still set
+`max_output_tokens` to limit an individual request. See the [Grok 4.7 model limits](https://docs.x.ai/developers/grok-4-7#at-a-glance).
+
 Grok supports xAI Responses API options. Sampling parameters live here too — `temperature`, `top_p`, and `max_output_tokens` — rather than as root-level props on `chat()`:
 
 ```typescript

@@ -673,6 +673,32 @@ class StubbedGeminiOmniVideoAdapter<
 }
 
 describe('Gemini Omni Flash Video Adapter (Interactions API)', () => {
+  it('routes Omni 1.2 through Interactions and accepts its 15-second limit', async () => {
+    const stub = createInteractionsClientStub()
+    const adapter = new StubbedGeminiOmniVideoAdapter(
+      stub,
+      'gemini-omni-1.2-flash',
+    )
+    expect(adapter.availableDurations()).toEqual({
+      kind: 'range',
+      min: 3,
+      max: 15,
+      unit: 'seconds',
+    })
+    await adapter.createVideoJob({
+      model: 'gemini-omni-1.2-flash',
+      prompt: 'a sunset over the ocean',
+      duration: 15,
+      logger: testLogger,
+    })
+    expect(stub.interactions.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        model: 'gemini-omni-1.2-flash',
+        response_format: { type: 'video', duration: '15s' },
+      }),
+    )
+  })
+
   describe('durations', () => {
     it('reports the 3-10 second range and clamps raw seconds into it', () => {
       const adapter = createGeminiVideo('gemini-omni-1.1-flash', 'test-key')

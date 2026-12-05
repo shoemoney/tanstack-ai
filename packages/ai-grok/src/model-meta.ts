@@ -72,12 +72,11 @@ const GROK_4_6 = {
 const GROK_4_7 = {
   name: 'grok-4.7',
   context_window: 500_000,
-  max_output_tokens: 450_000,
   supports: {
     input: ['text', 'image', 'document'],
     output: ['text'],
     capabilities: ['reasoning', 'structured_outputs', 'tool_calling'],
-    tools: [],
+    tools: ['web_search', 'x_search', 'file_search', 'mcp'],
   },
   pricing: {
     input: {

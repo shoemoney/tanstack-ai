@@ -15,6 +15,26 @@ import type {
   AnthropicToolChoiceOptions,
 } from './text/text-provider-options'
 
+// Opus 5.5, Fable 5.2 and Sonnet 5.5 reject forced tool selection.
+type AnthropicUnforcedToolChoiceOptions = {
+  tool_choice?:
+    | Extract<
+        NonNullable<AnthropicToolChoiceOptions['tool_choice']>,
+        { type: 'auto' }
+      >
+    | { type: 'none' }
+}
+
+type AnthropicSonnet55ThinkingOptions =
+  | (AnthropicAdaptiveOnlyThinkingOptions & AnthropicOutputConfigOptions)
+  | {
+      thinking: { type: 'between_tools' }
+      output_config?: Omit<
+        NonNullable<AnthropicOutputConfigOptions['output_config']>,
+        'effort'
+      > & { effort?: 'low' | 'medium' | 'high' }
+    }
+
 interface ModelMeta<
   TProviderOptions = unknown,
   TToolCapabilities = unknown,
@@ -598,7 +618,14 @@ const CLAUDE_FABLE_5_2 = {
   max_output_tokens: 128_000,
   supports: {
     input: ['text', 'image', 'document'],
-    tools: [],
+    tools: [
+      'web_search',
+      'web_fetch',
+      'code_execution',
+      'bash',
+      'text_editor',
+      'memory',
+    ],
   },
   pricing: {
     input: {
@@ -617,7 +644,7 @@ const CLAUDE_FABLE_5_2 = {
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
     AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
+    AnthropicUnforcedToolChoiceOptions &
     AnthropicMaxTokensOptions &
     AnthropicOutputConfigOptions
 >
@@ -629,7 +656,14 @@ const CLAUDE_HAIKU_5_5 = {
   max_output_tokens: 128_000,
   supports: {
     input: ['text', 'image', 'document'],
-    tools: [],
+    tools: [
+      'web_search',
+      'web_fetch',
+      'code_execution',
+      'bash',
+      'text_editor',
+      'memory',
+    ],
   },
   pricing: {
     input: {
@@ -753,7 +787,15 @@ const CLAUDE_OPUS_5_5 = {
   max_output_tokens: 128_000,
   supports: {
     input: ['text', 'image', 'document'],
-    tools: [],
+    // The adapter computer helper uses versions this model does not accept.
+    tools: [
+      'web_search',
+      'web_fetch',
+      'code_execution',
+      'bash',
+      'text_editor',
+      'memory',
+    ],
   },
   pricing: {
     input: {
@@ -772,7 +814,7 @@ const CLAUDE_OPUS_5_5 = {
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
     AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
+    AnthropicUnforcedToolChoiceOptions &
     AnthropicMaxTokensOptions &
     AnthropicOutputConfigOptions
 >
@@ -784,7 +826,14 @@ const CLAUDE_SONNET_5_5 = {
   max_output_tokens: 128_000,
   supports: {
     input: ['text', 'image', 'document'],
-    tools: [],
+    tools: [
+      'web_search',
+      'web_fetch',
+      'code_execution',
+      'bash',
+      'text_editor',
+      'memory',
+    ],
   },
   pricing: {
     input: {
@@ -802,10 +851,9 @@ const CLAUDE_SONNET_5_5 = {
     AnthropicMCPOptions &
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
-    AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
-    AnthropicMaxTokensOptions &
-    AnthropicOutputConfigOptions
+    AnthropicSonnet55ThinkingOptions &
+    AnthropicUnforcedToolChoiceOptions &
+    AnthropicMaxTokensOptions
 >
 
 export const ANTHROPIC_MODELS = [
@@ -1109,7 +1157,7 @@ export type AnthropicChatModelProviderOptionsByName = {
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
     AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
+    AnthropicUnforcedToolChoiceOptions &
     AnthropicMaxTokensOptions &
     AnthropicOutputConfigOptions
   [CLAUDE_HAIKU_5_5.id]: AnthropicCacheControlOptions &
@@ -1159,7 +1207,7 @@ export type AnthropicChatModelProviderOptionsByName = {
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
     AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
+    AnthropicUnforcedToolChoiceOptions &
     AnthropicMaxTokensOptions &
     AnthropicOutputConfigOptions
   [CLAUDE_SONNET_5_5.id]: AnthropicCacheControlOptions &
@@ -1168,10 +1216,9 @@ export type AnthropicChatModelProviderOptionsByName = {
     AnthropicMCPOptions &
     AnthropicServiceTierOptions &
     AnthropicStopSequencesOptions &
-    AnthropicAdaptiveOnlyThinkingOptions &
-    AnthropicToolChoiceOptions &
-    AnthropicMaxTokensOptions &
-    AnthropicOutputConfigOptions
+    AnthropicSonnet55ThinkingOptions &
+    AnthropicUnforcedToolChoiceOptions &
+    AnthropicMaxTokensOptions
 }
 
 export type AnthropicChatModelToolCapabilitiesByName = {

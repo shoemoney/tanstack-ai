@@ -26,6 +26,7 @@ vi.mock('../openrouter.models', () => ({
         'max_completion_tokens',
         'temperature',
         'temperature',
+        'strict_tool_schemas',
       ],
     },
   ],
@@ -58,4 +59,9 @@ it('prices a cache read without adding cache creation', async () => {
   const output = await convert()
   expect(output).toContain('cached: 1,')
   expect(output).not.toContain('cached: 6,')
+})
+
+it('omits strict schema parameters absent from SDK request options', async () => {
+  const output = await convert()
+  expect(output).not.toContain('strict_tool_schemas')
 })

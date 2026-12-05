@@ -1,10 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { resolveDebugOption } from '@tanstack/ai/adapter-internals'
 import { EventType, generateImage, summarize } from '@tanstack/ai'
 import { createGrokText, grokText } from '../src/adapters/text'
 import { createGrokImage, grokImage } from '../src/adapters/image'
 import { createGrokSummarize, grokSummarize } from '../src/adapters/summarize'
 import { GROK_CHAT_MODELS } from '../src/model-meta'
+import type { GrokChatModelToolCapabilitiesByName } from '../src/model-meta'
 import {
   grokFileSearchTool,
   grokMCPTool,
@@ -106,11 +107,18 @@ describe('Grok adapters', () => {
 
   it('exposes only the supported xAI Responses chat models', () => {
     expect(GROK_CHAT_MODELS).toEqual([
+      'grok-4.7',
       'grok-4.5',
       'grok-4.6',
       'grok-build-0.1',
       'grok-4.3',
     ])
+  })
+
+  it('grok-4.7 accepts the supported Responses tools', () => {
+    expectTypeOf<
+      GrokChatModelToolCapabilitiesByName['grok-4.7'][number]
+    >().toEqualTypeOf<'web_search' | 'x_search' | 'file_search' | 'mcp'>()
   })
 
   describe('Text adapter', () => {

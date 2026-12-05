@@ -9,6 +9,23 @@ import type {
 } from './text/text-provider-options'
 import type { OpenAIEmbeddingProviderOptions } from './embedding/embedding-provider-options'
 
+type OpenAINativeReasoningOptions<TEffort extends string> = {
+  reasoning?: Omit<
+    NonNullable<OpenAIReasoningOptions['reasoning']>,
+    'effort'
+  > & {
+    effort?: TEffort
+  }
+}
+
+type OpenAIRequiredReasoningOptions = OpenAINativeReasoningOptions<
+  'low' | 'medium' | 'high' | 'xhigh' | 'max'
+>
+
+type OpenAIOptionalReasoningOptions = OpenAINativeReasoningOptions<
+  'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+>
+
 interface ModelMeta<TProviderOptions = unknown> {
   name: string
   supports: {
@@ -2545,7 +2562,16 @@ const GPT_6_LUNA = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    // The current computer helper still emits the legacy preview tool.
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2558,7 +2584,7 @@ const GPT_6_LUNA = {
   },
 } as const satisfies ModelMeta<
   OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIOptionalReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -2603,7 +2629,16 @@ const GPT_6_SOL = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    // The current computer helper still emits the legacy preview tool.
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2616,7 +2651,7 @@ const GPT_6_SOL = {
   },
 } as const satisfies ModelMeta<
   OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIOptionalReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -2661,7 +2696,15 @@ const GPT_6_1_SOL = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2674,7 +2717,7 @@ const GPT_6_1_SOL = {
   },
 } as const satisfies ModelMeta<
   OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIRequiredReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -2719,7 +2762,15 @@ const GPT_6_1_TERRA = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2732,7 +2783,7 @@ const GPT_6_1_TERRA = {
   },
 } as const satisfies ModelMeta<
   OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIOptionalReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -2777,7 +2828,15 @@ const GPT_6_2_ASTRA = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2790,7 +2849,7 @@ const GPT_6_2_ASTRA = {
   },
 } as const satisfies ModelMeta<
   OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIRequiredReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -2835,7 +2894,15 @@ const GPT_6_2_SOL = {
     output: ['text'],
     endpoints: ['chat', 'chat-completions'],
     features: ['streaming', 'function_calling', 'structured_outputs'],
-    tools: [],
+    tools: [
+      'web_search',
+      'file_search',
+      'image_generation',
+      'code_interpreter',
+      'shell',
+      'apply_patch',
+      'mcp',
+    ],
   },
   pricing: {
     input: {
@@ -2848,7 +2915,7 @@ const GPT_6_2_SOL = {
   },
 } as const satisfies ModelMeta<
   OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIRequiredReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -3357,7 +3424,7 @@ export type OpenAIChatModelProviderOptionsByName = {
     OpenAIStreamingOptions &
     OpenAIMetadataOptions
   [GPT_6_LUNA.name]: OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIOptionalReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -3369,7 +3436,7 @@ export type OpenAIChatModelProviderOptionsByName = {
     OpenAIStreamingOptions &
     OpenAIMetadataOptions
   [GPT_6_SOL.name]: OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIOptionalReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -3381,7 +3448,7 @@ export type OpenAIChatModelProviderOptionsByName = {
     OpenAIStreamingOptions &
     OpenAIMetadataOptions
   [GPT_6_1_SOL.name]: OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIRequiredReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -3393,7 +3460,7 @@ export type OpenAIChatModelProviderOptionsByName = {
     OpenAIStreamingOptions &
     OpenAIMetadataOptions
   [GPT_6_1_TERRA.name]: OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIOptionalReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -3405,7 +3472,7 @@ export type OpenAIChatModelProviderOptionsByName = {
     OpenAIStreamingOptions &
     OpenAIMetadataOptions
   [GPT_6_2_ASTRA.name]: OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIRequiredReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &
@@ -3417,7 +3484,7 @@ export type OpenAIChatModelProviderOptionsByName = {
     OpenAIStreamingOptions &
     OpenAIMetadataOptions
   [GPT_6_2_SOL.name]: OpenAIBaseOptions &
-    OpenAIReasoningOptions &
+    OpenAIRequiredReasoningOptions &
     OpenAIStructuredOutputOptions &
     OpenAIToolsOptions &
     OpenAIStreamingOptions &

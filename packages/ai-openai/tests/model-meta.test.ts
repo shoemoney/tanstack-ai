@@ -1,6 +1,7 @@
 import { describe, it, expectTypeOf } from 'vitest'
 import type {
   OpenAIChatModelProviderOptionsByName,
+  OpenAIChatModelToolCapabilitiesByName,
   OpenAIModelInputModalitiesByName,
 } from '../src/model-meta'
 import type {
@@ -22,6 +23,72 @@ import type {
   TextPart,
   VideoPart,
 } from '@tanstack/ai'
+
+describe('GPT-6 provider tools', () => {
+  type SupportedTools =
+    | 'web_search'
+    | 'file_search'
+    | 'image_generation'
+    | 'code_interpreter'
+    | 'shell'
+    | 'apply_patch'
+    | 'mcp'
+
+  it('gpt-6-luna accepts documented Responses tools', () => {
+    expectTypeOf<SupportedTools>().toEqualTypeOf<
+      OpenAIChatModelToolCapabilitiesByName['gpt-6-luna'][number]
+    >()
+  })
+
+  it('gpt-6-sol accepts documented Responses tools', () => {
+    expectTypeOf<SupportedTools>().toEqualTypeOf<
+      OpenAIChatModelToolCapabilitiesByName['gpt-6-sol'][number]
+    >()
+  })
+
+  it('keeps each GPT-6.1 and GPT-6.2 base model tool union complete', () => {
+    type Models =
+      | 'gpt-6.1-sol'
+      | 'gpt-6.1-terra'
+      | 'gpt-6.2-astra'
+      | 'gpt-6.2-sol'
+    type ToolsByModel = {
+      [Model in Models]: OpenAIChatModelToolCapabilitiesByName[Model][number]
+    }
+    expectTypeOf<ToolsByModel>().toEqualTypeOf<Record<Models, SupportedTools>>()
+  })
+
+  it('rejects none and minimal effort on models that require reasoning', () => {
+    type Models = 'gpt-6.1-sol' | 'gpt-6.2-astra' | 'gpt-6.2-sol'
+    type EffortByModel = {
+      [Model in Models]: NonNullable<
+        NonNullable<
+          OpenAIChatModelProviderOptionsByName[Model]['reasoning']
+        >['effort']
+      >
+    }
+    expectTypeOf<EffortByModel>().toEqualTypeOf<
+      Record<Models, 'low' | 'medium' | 'high' | 'xhigh' | 'max'>
+    >()
+    expectTypeOf<{ reasoning: { effort: 'none' } }>().toExtend<
+      OpenAIChatModelProviderOptionsByName['gpt-6.1-terra']
+    >()
+    type OptionalModels = 'gpt-6-luna' | 'gpt-6-sol' | 'gpt-6.1-terra'
+    type OptionalEffort = {
+      [Model in OptionalModels]: NonNullable<
+        NonNullable<
+          OpenAIChatModelProviderOptionsByName[Model]['reasoning']
+        >['effort']
+      >
+    }
+    expectTypeOf<OptionalEffort>().toEqualTypeOf<
+      Record<
+        OptionalModels,
+        'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+      >
+    >()
+  })
+})
 
 /**
  * Helper type to construct InputModalitiesTypes from modalities array and metadata.
